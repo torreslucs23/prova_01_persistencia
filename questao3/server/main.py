@@ -37,3 +37,8 @@ async def get_student(name: str):
         return {"message": "Aluno encontrado.", "grade": student_grade}
     else:
         return {"message": "Aluno não registrado."}
+
+#Questão 4 aqui
+@app.get('/alunos')
+async def get_all_students():
+    return {"message": "Lista de alunos", "students": students_df.to_dict(orient='records')}
